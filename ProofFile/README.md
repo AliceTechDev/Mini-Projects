@@ -4,6 +4,12 @@
 
 ProofFile is a web application that helps companies register digital contracts and allows clients to verify whether a PDF matches the originally registered document.
 
+## 🚀 Pitch and Demo | Pitch e Demo
+
+Link Pitch: (https://youtu.be/wWTNVawhI-0)
+Link Demo: (https://youtu.be/NUX8xn8YdN0)
+
+
 ## 🌐 About the Project | Sobre o Projeto
 
 **EN**
