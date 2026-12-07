@@ -75,6 +75,6 @@ Desenvolvido para o hackathon Colosseum, explorando como a tecnologia blockchain
 
 ## 🔗 Repository | Repositório
 
-[View the ProofFile project on GitHub](https://github.com/AliceGeekGirl/Projects-and-Activities/tree/main/ProofFile)
+[View the ProofFile project on GitHub](https://github.com/AliceTechDev/Mini-Projects/tree/main/ProofFile)
 
-[View the main repository](https://github.com/AliceGeekGirl/Projects-and-Activities)
+[View the main repository](https://github.com/AliceTechDev/Mini_Projects)

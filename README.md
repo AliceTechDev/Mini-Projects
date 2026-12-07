@@ -17,7 +17,7 @@ Repositório destinado ao desenvolvimento, documentação e evolução de **pequ
 ## 📁 Estrutura do Repositório
 O repositório está organizado por tecnologias e áreas de aplicação:
 
-- `ArduinoIDE/` — Projetos e protótipos envolvendo microcontroladores, sensores e programação embarcada em C/C++.
+- `ArduinoIDE/` — Projetos e protótipos envolvendo microcontroladores, sensores e programação em C/C++.
 - `C-Cplusplus/` — Projetos práticos e aplicações de console focadas em lógica, algoritmos e gerenciamento de memória.
 - `Python/` — Pequenas aplicações, automações e scripts práticos desenvolvidos em Python.
 - `SQL/` — Projetos de modelagem física, scripts DDL/DML e consultas estruturadas.
