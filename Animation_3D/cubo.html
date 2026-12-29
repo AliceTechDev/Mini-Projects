@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha primeira cena 3D</title>
+  <style>
+
+    /*Zera as margens externas e esconde as barras de rolagem*/
+    body { margin: 0; overflow: hidden; }
+  </style>
+</head>
+<body>
+
+  <!--Importa o Three.js direto da internet (sem precisar instalar nada) -->
+  <!--Mapeia o apelido "three" para a URL da biblioteca Three.js na CDN, permitindo importá-la no script sem instalar arquivos locais-->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+
+    //Importa todos os recursos do Three.js sob o objeto THREE para acessar cenas, câmeras, geometrias e materiais
+    import * as THREE from 'three';
+
+    //CENA: o "palco" onde todos os objetos ficam
+    //Instancia a cena principal que funciona como o contêiner onde todos os objetos 3D e luzes serão posicionados
+    const scene = new THREE.Scene();
+
+    //CÂMERA: define de onde e como a cena é vista
+    //Cria uma câmera com perspectiva (campo de visão de 75°, proporção da janela, corte próximo em 0.1 e distante em 1000) para simular a visão humana com profundidade
+    const camera = new THREE.PerspectiveCamera(
+      75,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+
+    //Move a câmera para as coordenadas (x=2, y=2, z=5) e aponta sua lente para a origem (0, 0, 0), enquadrando o centro da cena em ângulo
+    camera.position.set(2, 2, 5);  //posição (x, y, z): um pouco acima, à direita e afastada
+    camera.lookAt(0, 0, 0);        //aponta a câmera para o centro da cena
+
+    //RENDERIZADOR: desenha a cena (vista pela câmera) na tela
+    //Inicializa o motor WebGL com suavização de serrilhado (antialias), define o tamanho igual ao da janela e injeta o elemento <canvas> gerado no corpo da página HTML
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement); //adiciona o <canvas> à página
+
+    //GEOMETRIA: a forma do objeto (um cubo de 2 x 2 x 2)
+    //Define a estrutura matemática de um cubo com 2 unidades de largura, altura e profundidade
+    const geometry = new THREE.BoxGeometry(2, 2, 2);
+
+    //MATERIAL: a aparência da superfície (cor rosa)
+    //Cria um material básico na cor rosa (0xff69b4) que não precisa de fontes de luz para ficar visível na tela
+    const material = new THREE.MeshStandardMaterial({ color: 0xff69b4 }); //MeshStandardMaterial reage à iluminação.
+
+    //MESH: junta geometria + material para formar o objeto 3D
+    //Combina a geometria e o material em uma malha 3D (Mesh), posiciona o cubo na origem (0, 0, 0) e o adiciona dentro da cena
+    const cube = new THREE.Mesh(geometry, material);
+    cube.position.set(0, 0, 0); //no centro da cena
+    scene.add(cube);            //coloca o cubo na cena
+
+    //RENDERIZAR: desenha a cena uma vez
+    //Processa a cena a partir do ponto de vista da câmera e desenha o quadro estático resultante no canvas
+    renderer.render(scene, camera);
+  </script>
+
+</body>
+</html>
