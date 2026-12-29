@@ -31,6 +31,19 @@
     //Instancia a cena principal que funciona como o contêiner onde todos os objetos 3D e luzes serão posicionados
     const scene = new THREE.Scene();
 
+    //FUNDO: define o fundo da cena inteira.
+    scene.background = new THREE.Color(0x202020);
+
+    //ILUMINAÇÃO: adiciona fontes de luz à cena
+    //Luz ambiente: fornece iluminação geral e uniforme
+    const luzAmbiente = new THREE.AmbientLight(0xffffff, 0.5);
+    scene.add(luzAmbiente);
+
+    //Luz direcional: ilumina os objetos a partir de uma direção
+    const luzDirecional = new THREE.DirectionalLight(0xffffff, 1);
+    luzDirecional.position.set(5, 5, 5);
+    scene.add(luzDirecional);
+
     //CÂMERA: define de onde e como a cena é vista
     //Cria uma câmera com perspectiva (campo de visão de 75°, proporção da janela, corte próximo em 0.1 e distante em 1000) para simular a visão humana com profundidade
     const camera = new THREE.PerspectiveCamera(
